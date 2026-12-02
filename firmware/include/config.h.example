@@ -1,0 +1,44 @@
+// =============================================================================
+//  AgroTrack - Configuracion del nodo ESP32 (PLANTILLA)
+//
+//  1. Copia este archivo como "config.h" en la misma carpeta:
+//        cp include/config.h.example include/config.h
+//  2. Llena tus valores reales en config.h.
+//
+//  config.h esta en .gitignore: NUNCA lo subas al repositorio.
+// =============================================================================
+#pragma once
+
+// --- Red Wi-Fi ---------------------------------------------------------------
+#define WIFI_SSID      "TU_RED_WIFI"
+#define WIFI_PASSWORD  "TU_PASSWORD_WIFI"
+
+// --- API Gateway (Lambda ingest_telemetry) -----------------------------------
+// URL completa del recurso POST /data, por ejemplo:
+// https://<api-id>.execute-api.us-east-2.amazonaws.com/Etapa1/data
+#define API_URL        "https://<api-id>.execute-api.<region>.amazonaws.com/<stage>/data"
+
+// Token del dispositivo. Debe coincidir con la variable DEVICE_API_KEY de la
+// Lambda. Dejalo vacio ("") si la Lambda no tiene DEVICE_API_KEY configurada.
+#define DEVICE_TOKEN   ""
+
+// --- Identificacion del nodo y del envio -------------------------------------
+#define DEVICE_ID      "AGT-ESP32-001"
+#define SHIPMENT_ID    "ENV-2026-101"
+
+// --- Pines (ESP32 DevKit v1) -------------------------------------------------
+#define GPS_RX_PIN     16      // RX2 del ESP32  <- TX del modulo GPS
+#define GPS_TX_PIN     17      // TX2 del ESP32  -> RX del modulo GPS
+#define GPS_BAUD       9600
+#define SHT31_ADDR     0x44    // 0x45 si el pin ADDR del SHT31 va a VCC
+// I2C del SHT31: SDA = GPIO21, SCL = GPIO22 (pines por defecto del ESP32)
+
+// --- Tiempos -----------------------------------------------------------------
+#define SEND_INTERVAL_MS   60000UL   // envio de mediciones cada 60 s
+#define WIFI_RETRY_MS      10000UL   // espera entre intentos de reconexion
+#define HTTP_TIMEOUT_MS    10000UL
+
+// --- Validacion del fix GPS --------------------------------------------------
+#define GPS_MIN_SATELLITES 4
+#define GPS_MAX_HDOP       5.0       // precision horizontal maxima aceptada
+#define GPS_MAX_AGE_MS     5000UL    // antiguedad maxima de la ultima posicion
